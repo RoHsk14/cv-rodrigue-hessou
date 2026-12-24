@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Rodrigue HESSOU — Software Engineer & Master 1 Informatique (Bac+5)</title>
-<meta name="description" content="Portfolio de Rodrigue HESSOU. Étudiant en Master 1 Informatique à SUPINFO Lyon. Spécialité génie logiciel, back-end et fullstack (Java, Python, C++, SQL, Flutter).">
+<title>Rodrigue HESSOU — Stage & alternance développeur (Bac+5, Lyon)</title>
+<meta name="description" content="Rodrigue HESSOU, Master 1 SUPINFO Lyon. Stage ou alternance : Flutter, SQL, recette (103 cas), mise en production iOS, Linux et OWASP.">
 <meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Cg transform='translate(10 22.2) scale(0.07639)' fill='%23fafafa'%3E%3Crect x='0' y='0' width='64' height='256'/%3E%3Crect x='64' y='0' width='128' height='64'/%3E%3Crect x='192' y='64' width='64' height='64'/%3E%3Crect x='64' y='128' width='128' height='64'/%3E%3Crect x='128' y='192' width='64' height='64'/%3E%3Crect x='320' y='0' width='64' height='256'/%3E%3Crect x='512' y='0' width='64' height='256'/%3E%3Crect x='384' y='128' width='128' height='64'/%3E%3C/g%3E%3C/svg%3E">
 
 <!-- OpenGraph / Social -->
-<meta property="og:title" content="Rodrigue HESSOU — Software Engineer (Bac+5)">
-<meta property="og:description" content="Étudiant Master 1 Informatique SUPINFO Lyon. Candidatures générales stage et alternance.">
+<meta property="og:title" content="Rodrigue HESSOU — Stage & alternance développeur (Lyon)">
+<meta property="og:description" content="Master 1 SUPINFO Lyon. BoutiK en production iOS, 103 cas de recette, LostFound et Miab Tela. Disponible immédiatement.">
 <meta property="og:type" content="website">
 
 <!-- Fonts: Geist, Geist Mono & Caveat (handwritten notes) -->
@@ -193,7 +193,7 @@
 
   /* Architectural Layout wrapper with bordered vertical lines */
   .layout-wrapper {
-    max-width: 980px;
+    max-width: 1100px;
     margin: 0 auto;
     border-left: 1px solid var(--border);
     border-right: 1px solid var(--border);
@@ -216,11 +216,10 @@
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     height: var(--header-h);
-    padding: 0 20px;
+    padding: 0 14px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    gap: 10px;
   }
 
   .nav-left {
@@ -280,13 +279,14 @@
     max-width: 190px;
   }
 
-  .status-pulse-dot { display: none !important;
+  .status-pulse-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background-color: var(--green);
     display: inline-block;
     position: relative;
+    flex-shrink: 0;
   }
 
   .status-pulse-dot::after {
@@ -305,22 +305,31 @@
     100% { transform: scale(1); opacity: 0; }
   }
 
+  .top-navbar > nav {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+  }
+
   .nav-menu {
     display: flex;
     align-items: center;
-    gap: 16px;
+    justify-content: center;
+    gap: 0;
     list-style: none;
-    margin: 0 auto;
+    margin: 0;
+    min-width: 0;
   }
 
   .nav-link {
     position: relative;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--text-secondary);
     text-decoration: none;
     transition: color 0.2s var(--ease);
-    padding: 6px 2px;
+    padding: 6px 6px;
     white-space: nowrap;
   }
 
@@ -345,9 +354,15 @@
   .nav-right-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
     z-index: 2;
+  }
+
+  .cmd-trigger-btn > span { display: none; }
+
+  @media (min-width: 1181px) {
+    .cmd-trigger-btn > span { display: inline; }
   }
 
   .cmd-trigger-btn, .theme-toggle-btn, .login-nav-btn, .mobile-menu-toggle {
@@ -356,7 +371,7 @@
     color: var(--text-secondary);
     background: var(--surface-elevated);
     border: 1px solid var(--border);
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: 7px;
     cursor: pointer;
     display: inline-flex;
@@ -520,7 +535,7 @@
 
   @media (max-width: 1180px) {
     .nav-brand-sub { display: none; }
-    .nav-menu { gap: 12px; }
+    .nav-link { padding: 6px 5px; }
     .cmd-trigger-btn kbd { display: none; }
   }
 
@@ -654,13 +669,34 @@
     pointer-events: none;
   }
 
-  .hero-profile-row {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    padding-top: 24px;
+  .hero-dossier {
     position: relative;
     z-index: 2;
+    margin-top: -32px;
+    padding: 26px 28px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .hero-dossier-eyebrow {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .hero-dossier-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
   }
 
   .hero-bio-container {
@@ -669,6 +705,30 @@
     gap: 8px;
     flex: 1;
     min-width: 0;
+  }
+
+  .hero-proof-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .hero-proof-chip {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--text-muted);
+    padding: 6px 11px 6px 9px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    border-left: 2px solid var(--accent);
+  }
+
+  .hero-proof-chip strong {
+    color: var(--text-primary);
+    font-weight: 600;
   }
 
   .status-pill {
@@ -784,8 +844,9 @@
     font-size: 14px;
     line-height: 1.65;
     color: var(--text-secondary);
-    max-width: 760px;
-    margin-top: 18px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .hero-lead-text strong {
@@ -793,35 +854,44 @@
     font-weight: 600;
   }
 
-  /* INFO GRID */
-  .hero-info-grid {
-    margin-top: 18px;
+  /* CONTACT RAIL */
+  .hero-contact-rail {
+    margin-top: 20px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--bg-subtle);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hero-contact-rail .hero-info-value {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    word-break: break-word;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-contact-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-credentials-bar { grid-template-columns: 1fr; }
   }
 
   .hero-info-item {
     border: none;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 15px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: transparent;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 14px 13px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: 10px;
     color: inherit;
     text-align: left;
     font-family: inherit;
     width: 100%;
     min-width: 0;
+    position: relative;
   }
-
-  .hero-info-item:nth-child(2n) { border-right: none; }
-  .hero-info-item:nth-last-child(-n+2) { border-bottom: none; }
 
   button.hero-info-item {
     cursor: pointer;
@@ -870,7 +940,9 @@
   }
 
   .hero-info-copy {
-    margin-left: auto;
+    position: absolute;
+    top: 10px;
+    right: 10px;
     color: var(--text-muted);
     flex-shrink: 0;
     opacity: 0;
@@ -880,33 +952,39 @@
   .hero-info-copy svg { width: 13px; height: 13px; }
   button.hero-info-item:hover .hero-info-copy { opacity: 1; color: var(--text-primary); }
 
-  .hero-meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--text-muted);
-    margin-top: 14px;
-  }
-
-  .hero-meta-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: transparent;
+  .hero-credentials-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 16px;
+    background: var(--border);
     border: 1px solid var(--border);
-    padding: 3px 9px;
-    border-radius: 999px;
+    border-radius: 10px;
+    overflow: hidden;
   }
 
-  .hero-meta-item::before {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--text-muted);
-    opacity: 0.7;
+  .hero-credential {
+    padding: 11px 14px;
+    background: var(--bg-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .hero-credential-k {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.85px;
+    color: var(--text-muted);
+  }
+
+  .hero-credential-v {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.35;
   }
 
   .hero-actions-bar {
@@ -914,7 +992,9 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 9px;
-    margin-top: 18px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .hero-socials {
@@ -1021,30 +1101,26 @@
     .hero-art-note { display: none; }
     .hero-art-dim { left: 50%; top: 12px; transform: translateX(-50%); }
     .hero-art-angle { display: none; }
-    .hero-profile-row {
+    .hero-dossier {
+      margin-top: -18px;
+      padding: 20px 16px 18px;
+      border-radius: 14px;
+    }
+    .hero-dossier-eyebrow { display: none; }
+    .hero-dossier-head {
       flex-direction: column-reverse;
       align-items: center;
       text-align: center;
       gap: 18px;
-      padding-top: 20px;
     }
     .hero-bio-container { align-items: center; }
+    .hero-proof-strip { justify-content: center; }
     .hero-name-block h1 { justify-content: center; font-size: 30px; }
     .hero-avatar-frame { width: 102px; height: 102px; }
     .hero-avatar-img { width: 90px; height: 90px; }
-    .hero-lead-text { font-size: 13.5px; margin-top: 16px; }
-    .hero-info-grid { grid-template-columns: 1fr; }
-    .hero-info-item { border-right: none; }
-    .hero-info-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
-    .hero-info-item:last-child { border-bottom: none; }
-    .hero-actions-bar { justify-content: center; }
-    .hero-socials {
-      margin-left: 0;
-      padding-left: 0;
-      border-left: none;
-      width: 100%;
-      justify-content: center;
-    }
+    .hero-lead-text { font-size: 13.5px; margin-top: 16px; padding-top: 16px; }
+    .hero-contact-rail { grid-template-columns: 1fr 1fr; }
+    .hero-credentials-bar { grid-template-columns: 1fr; }
   }
 
   /* METRICS STRIP */
@@ -2330,26 +2406,28 @@
     .content-section { padding: 30px 18px; }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 900px) {
     .hero-actions-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
+      gap: 8px;
     }
     .hero-actions-bar > .btn {
       width: 100%;
-    }
-    .hero-actions-bar > .btn:nth-of-type(3) {
-      grid-column: 1 / -1;
+      min-height: 38px;
     }
     .hero-socials {
       grid-column: 1 / -1;
+      margin-left: 0;
+      padding: 6px 0 0;
+      border-left: none;
+      width: 100%;
+      justify-content: center;
     }
   }
 
-  @media (max-width: 360px) {
+  @media (max-width: 420px) {
     .hero-actions-bar { grid-template-columns: 1fr; }
-    .hero-actions-bar > .btn:nth-of-type(3) { grid-column: auto; }
   }
 
   /* RESPONSIVE */
@@ -2357,9 +2435,6 @@
     .layout-wrapper {
       border-left: none;
       border-right: none;
-    }
-    .hero-actions-bar, .hero-meta-row {
-      justify-content: center;
     }
     .showcase-grid, .bento-grid, .projects-grid, .testimonials-grid, .private-docs-list {
       grid-template-columns: 1fr;
@@ -2482,11 +2557,8 @@
           </svg>
         </span>
         <div class="nav-brand-text">
-          <div class="nav-brand-name">
-            Rodrigue HESSOU
-            <span class="status-pulse-dot" title="Disponible pour opportunités"></span>
-          </div>
-          <span class="nav-brand-sub">Software Engineer</span>
+          <div class="nav-brand-name">Rodrigue HESSOU</div>
+          <span class="nav-brand-sub">Ingénieur logiciel</span>
         </div>
       </a>
 
@@ -2605,37 +2677,35 @@
         <span class="hero-art-note">small details matter ~&gt;</span>
       </div>
 
-      <div class="hero-profile-row">
-        <div class="hero-bio-container">
-          <div class="status-pill">
-            <span class="status-pulse-dot"></span>
-            Disponible — Stage ou alternance (Bac+5)
+      <div class="hero-dossier">
+        <span class="hero-dossier-eyebrow" aria-hidden="true">Profil / Overview</span>
+
+        <div class="hero-dossier-head">
+          <div class="hero-bio-container">
+            <div class="hero-name-block">
+              <h1>
+                Rodrigue HESSOU
+                <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Profil vérifié">
+                  <path d="M12 2.5l2.4 1.9 3-.3 1 2.9 2.6 1.6-1 2.9 1 2.9-2.6 1.6-1 2.9-3-.3L12 21.5l-2.4-1.9-3 .3-1-2.9-2.6-1.6 1-2.9-1-2.9 2.6-1.6 1-2.9 3 .3L12 2.5z" fill="currentColor"/>
+                  <path d="M8.6 12.3l2.2 2.2 4.6-4.7" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                </svg>
+              </h1>
+              <div class="hero-title-role">Ingénieur développement logiciel · Parcours cybersécurité — SUPINFO Lyon</div>
+            </div>
           </div>
 
-          <div class="hero-name-block">
-            <h1>
-              Rodrigue HESSOU
-              <svg class="verified-badge" viewBox="0 0 24 24" aria-label="Profil vérifié">
-                <path d="M12 2.5l2.4 1.9 3-.3 1 2.9 2.6 1.6-1 2.9 1 2.9-2.6 1.6-1 2.9-3-.3L12 21.5l-2.4-1.9-3 .3-1-2.9-2.6-1.6 1-2.9-1-2.9 2.6-1.6 1-2.9 3 .3L12 2.5z" fill="currentColor"/>
-                <path d="M8.6 12.3l2.2 2.2 4.6-4.7" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              </svg>
-            </h1>
-            <div class="hero-title-role">Étudiant Master 1 en Informatique — Cursus Bac+5</div>
-            <div class="hero-tagline">ingénierie logicielle, architecture & détails qui comptent</div>
+          <div class="hero-avatar-frame">
+            <span class="hero-avatar-dimension">&empty;112</span>
+            <img src="photo.jpg" alt="Photo Rodrigue HESSOU" class="hero-avatar-img" width="112" height="112">
           </div>
         </div>
 
-        <div class="hero-avatar-frame">
-          <span class="hero-avatar-dimension">&empty;112</span>
-          <img src="photo.jpg" alt="Photo Rodrigue HESSOU" class="hero-avatar-img">
-        </div>
-      </div>
+        <p class="hero-lead-text">
+          Diplômé <strong>ingénieur en développement logiciel</strong>, je suis aujourd'hui en <strong>parcours cybersécurité</strong> à SUPINFO Lyon (Bac+5).
+          Je souhaite un stage ou une alternance à Lyon pour renforcer la sécurité des applications et des systèmes, en m'appuyant sur une base solide en développement et en recette.
+        </p>
 
-      <p class="hero-lead-text">
-        Titulaire d'une <strong>Licence en Génie Logiciel (Mention Bien)</strong> et actuellement en Master 1 à <strong>SUPINFO Lyon</strong>. Je conçois des applications back-end et fullstack fiables — Java, Python, SQL, Flutter, Web — avec une exigence particulière sur les tests, la documentation et l'expérience utilisateur.
-      </p>
-
-      <div class="hero-info-grid">
+        <div class="hero-contact-rail">
         <button class="hero-info-item" onclick="copyContact('rodriguehessou14@gmail.com', 'Email copié dans le presse-papier')">
           <span class="hero-info-icon">
             <svg class="icon-svg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg>
@@ -2683,40 +2753,50 @@
         </div>
       </div>
 
-      <div class="hero-meta-row">
-        <span class="hero-meta-item">Formation : SUPINFO Lyon (2026 - 2028)</span>
-        <span class="hero-meta-item">Diplôme : Licence Génie Logiciel (Mention Bien)</span>
-        <span class="hero-meta-item">Disponibilité : immédiate</span>
-      </div>
+        <div class="hero-credentials-bar">
+          <div class="hero-credential">
+            <span class="hero-credential-k">Formation</span>
+            <span class="hero-credential-v">Parcours cybersécurité · SUPINFO Lyon (2026 — 2028)</span>
+          </div>
+          <div class="hero-credential">
+            <span class="hero-credential-k">Diplôme</span>
+            <span class="hero-credential-v">Ingénieur en développement logiciel</span>
+          </div>
+          <div class="hero-credential">
+            <span class="hero-credential-k">Disponibilité</span>
+            <span class="hero-credential-v">Immédiate</span>
+          </div>
+        </div>
 
-      <div class="hero-actions-bar">
-        <a href="CV_Rodrigue_HESSOU_Stage_Tech.pdf" target="_blank" class="btn btn-primary" rel="noopener noreferrer">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          CV Stage (PDF)
-        </a>
-        <a href="CV_Rodrigue_HESSOU_Alternance_Tech.pdf" target="_blank" class="btn btn-secondary" rel="noopener noreferrer">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          CV Alternance
-        </a>
-        <a href="CV_Rodrigue_HESSOU_Stage_Tech_EN.pdf" target="_blank" class="btn btn-secondary" rel="noopener noreferrer">
-          <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Resume (EN)
-        </a>
-        <a href="#projets" class="btn btn-secondary">
-          Voir les projets
-          <svg class="icon-svg" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-        </a>
+        <div class="hero-actions-bar">
+          <a href="CV_Rodrigue_HESSOU_Stage_Tech.pdf" target="_blank" class="btn btn-primary" rel="noopener noreferrer">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            CV Stage (PDF)
+          </a>
+          <a href="CV_Rodrigue_HESSOU_Alternance_Tech.pdf" target="_blank" class="btn btn-secondary" rel="noopener noreferrer">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            CV Alternance
+          </a>
+          <a href="CV_Rodrigue_HESSOU_Stage_Tech_EN.pdf" target="_blank" class="btn btn-secondary" rel="noopener noreferrer">
+            <svg class="icon-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Resume (EN)
+          </a>
+          <a href="#projets" class="btn btn-secondary">
+            Voir les projets
+            <svg class="icon-svg" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
 
-        <div class="hero-socials">
-          <a href="https://github.com/RoHsk14" target="_blank" class="social-icon-btn" title="Profil GitHub (RoHsk14)" aria-label="GitHub" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <a href="https://www.linkedin.com/in/rodrigue-hessou-aa2b11416" target="_blank" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          </a>
-          <a href="mailto:rodriguehessou14@gmail.com" class="social-icon-btn" title="Envoyer un email" aria-label="Email">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-          </a>
+          <div class="hero-socials">
+            <a href="https://github.com/RoHsk14" target="_blank" class="social-icon-btn" title="Profil GitHub (RoHsk14)" aria-label="GitHub" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/rodrigue-hessou-aa2b11416" target="_blank" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="mailto:rodriguehessou14@gmail.com" class="social-icon-btn" title="Envoyer un email" aria-label="Email">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -2732,8 +2812,8 @@
         <span class="stat-label">Dossiers Techniques Dédiés</span>
       </div>
       <div class="stat-card">
-        <span class="stat-num">100+</span>
-        <span class="stat-label">Cas de Recette & QA Exécutés</span>
+        <span class="stat-num">103</span>
+        <span class="stat-label">Cas de recette exécutés (BoutiK)</span>
       </div>
       <div class="stat-card">
         <span class="stat-num">100%</span>
@@ -2746,7 +2826,7 @@
       <div class="heatmap-header">
         <div class="heatmap-title">
           <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          <span><strong id="heatmap-total">512</strong> contributions au cours des 12 derniers mois</span>
+          <span><strong id="heatmap-total">512</strong> contributions GitHub sur 12 mois</span>
         </div>
         <span class="heatmap-scroll-hint">Glisser →</span>
         <div class="heatmap-legend">
@@ -2781,32 +2861,6 @@
          -------------------------------------------------- -->
     <section class="content-section" id="candidatures">
 
-      <!-- STUDIO ÉTUDIANT PUBLIC BANNER -->
-      <div style="background: linear-gradient(135deg, rgba(59,130,246,0.08) 0%, rgba(16,185,129,0.06) 100%); border: 1px solid rgba(59,130,246,0.25); border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-            <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent); background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.3); padding: 2px 7px; border-radius: 4px; text-transform: uppercase;">
-              Nouveau &bull; Espace Étudiant
-            </span>
-            <span style="font-family: var(--font-mono); font-size: 11.5px; color: var(--green); display: inline-flex; align-items: center; gap: 5px;">
-              <span class="status-pulse-dot" style="width:5px;height:5px;"></span>
-              100% Gratuit &bull; Zéro Trace &bull; Confidentialité Totale
-            </span>
-          </div>
-          <h3 style="font-size: 16px; font-weight: 700; color: var(--text-primary);">
-            Besoin d'un CV ou d'une lettre calibrée 1 page A4 ?
-          </h3>
-          <p style="font-size: 13px; color: var(--text-secondary); margin-top: 3px; max-width: 620px;">
-            Accédez au <strong>Studio Étudiant</strong> : choisissez un modèle pré-rempli (stage tech, job étudiant, tutorat, restauration, vente), personnalisez en direct vos informations et exportez votre PDF officiel. Aucune donnée n'est envoyée sur un serveur.
-          </p>
-        </div>
-        <div>
-          <a href="studio.html" class="btn btn-primary" style="white-space: nowrap;">
-            Ouvrir le Studio Étudiant &rarr;
-          </a>
-        </div>
-      </div>
-
       <div class="section-header-block">
         <h2 class="section-title">Candidatures Techniques (Vitrine Publique)</h2>
         <span class="section-desc">Dossiers généraux conventionnés Bac+5</span>
@@ -2822,7 +2876,7 @@
             <div class="showcase-sub">Niveau Master 1 / Bac+5 Informatique — Lyon & Remote</div>
 
             <p class="showcase-desc" style="margin-top: 10px;">
-              Candidature générale pour stage en développement logiciel. Conception orientée objet, développement back-end et fullstack, création d'APIs REST, intégration de bases de données relationnelles, tests unitaires approfondis et documentation technique.
+              Stage de 4 à 6 mois à Lyon : développement Flutter ou web, bases SQL et recette. Dernière mise en production : BoutiK sur l'App Store, 103 cas de test et formation d'environ 100 commerçants.
             </p>
 
             <div class="tags-list" style="margin-top: 12px;">
@@ -2864,7 +2918,7 @@
             <div class="showcase-sub">Rythme Master 1 SUPINFO Lyon (Cursus Bac+5)</div>
 
             <p class="showcase-desc" style="margin-top: 10px;">
-              Candidature générale pour contrat d'alternance en ingénierie logicielle. Investissement sur la durée au sein de l'équipe, participation aux sprints Agiles (Scrum), développement de fonctionnalités métiers, refonte applicative et maintien de standards de code élevés.
+              Alternance Master 1 SUPINFO Lyon, sur la durée : fonctionnalités métier, Git, tests et sécurité applicative (OWASP, Linux). Même socle que le stage, avec un engagement dans l'équipe.
             </p>
 
             <div class="tags-list" style="margin-top: 12px;">
@@ -2899,6 +2953,13 @@
         </div>
 
       </div>
+
+      <div style="margin-top: 18px; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <p style="font-size: 13px; color: var(--text-secondary); max-width: 640px;">
+          <strong style="color: var(--text-primary);">Studio étudiant</strong> — modèles de CV et lettres A4, export local, aucune donnée envoyée.
+        </p>
+        <a href="studio.html" class="btn btn-secondary btn-sm" style="white-space: nowrap;">Ouvrir le studio</a>
+      </div>
     </section>
 
     <!-- --------------------------------------------------
@@ -2923,7 +2984,7 @@
             <span class="timeline-date">Juil. 2026 - Sept. 2026</span>
           </div>
           <p class="timeline-desc">
-            Co-développement de l'application BoutiK sous Flutter et intégration passerelle FedaPay. Portage iOS conforme aux guidelines Apple et publication App Store Connect. Recette fonctionnelle complète (103 cas de tests exécutés) et prospection B2B auprès de 100 commerçants.
+            Mise en production de BoutiK sur l'App Store : authentification OTP, paiements FedaPay, certificats, notifications APNs. Recette de 103 cas, correction des anomalies, puis formation d'environ 100 commerçants.
           </p>
           <div class="tags-list">
             <span class="tech-tag">Flutter</span>
@@ -2951,7 +3012,7 @@
             <span class="timeline-date">Sept. 2025 - Déc. 2025</span>
           </div>
           <p class="timeline-desc">
-            Conception et développement d'une plateforme web complète de signalement et de gestion des objets perdus et retrouvés. Modélisation relationnelle de la base de données MySQL, développement back-end et interface utilisateur.
+            LostFound, plateforme d'objets perdus mise en ligne : modèle MySQL, recherche multicritères, validation des entrées et protection contre les injections SQL.
           </p>
           <div class="tags-list">
             <span class="tech-tag">PHP</span>
@@ -2969,10 +3030,10 @@
               <div class="timeline-role">Stagiaire en Développement d'Applications Mobiles</div>
               <div class="timeline-company">Darollo Technologies Corporation</div>
             </div>
-            <span class="timeline-date">Juil. 2025 - Août 2025</span>
+            <span class="timeline-date">Avr. 2025 - Juil. 2025</span>
           </div>
           <p class="timeline-desc">
-            Développement d'une application mobile Flutter dédiée aux artisans tailleurs pour la gestion des commandes et mensurations. Conception d'un fonctionnement hors-ligne (offline-first) avec synchronisation automatique.
+            Miab Tela, carnet de mesures pour tailleurs : Flutter offline-first (SQLite, synchro) et scripts Python qui ont réduit d'environ 40 % le temps de saisie.
           </p>
           <div class="tags-list">
             <span class="tech-tag">Flutter / Dart</span>
@@ -3255,7 +3316,7 @@
     <section class="content-section" id="competences">
       <div class="section-header-block">
         <h2 class="section-title">Stack Technique & Compétences</h2>
-        <span class="section-desc">Technologies maîtrisées</span>
+        <span class="section-desc">Prouvé en projet, puis notions de cours</span>
       </div>
 
       <div class="stack-category-block">
@@ -3280,8 +3341,8 @@
           <span class="stack-chip">Next.js</span>
           <span class="stack-chip">Node.js</span>
           <span class="stack-chip">Spring Boot (Notions)</span>
-          <span class="stack-chip">Django</span>
-          <span class="stack-chip">Laravel</span>
+          <span class="stack-chip">Django (Notions)</span>
+          <span class="stack-chip">Laravel (Notions)</span>
           <span class="stack-chip">Tailwind CSS</span>
         </div>
       </div>
@@ -3297,7 +3358,7 @@
           <span class="stack-chip">Linux / Shell</span>
           <span class="stack-chip">Méthodes Agiles (Scrum)</span>
           <span class="stack-chip">Tests Unitaires & QA</span>
-          <span class="stack-chip">Outils EAM / PLM</span>
+          <span class="stack-chip">EAM / PLM (Notions)</span>
         </div>
       </div>
     </section>
@@ -3405,7 +3466,7 @@
         <div class="private-banner-content">
           <h3>Espace Candidat Réservé</h3>
           <p>
-            Vous êtes Rodrigue HESSOU ? Connectez-vous à votre espace interne pour accéder à vos dossiers de candidatures ciblées (jobs étudiants, soutien scolaire, retail, restauration rapide) et ouvrir les éditeurs interactifs en ligne.
+            Vous êtes Rodrigue HESSOU ? Connectez-vous à votre espace interne pour accéder à vos dossiers de candidatures ciblées (jobs étudiants, hôtellerie, soutien scolaire, retail, restauration rapide) et ouvrir les éditeurs interactifs en ligne.
           </p>
         </div>
         <div>
@@ -3475,14 +3536,63 @@
         </div>
       </section>
 
-      <!-- DOSSIERS CIBLES / JOBS ETUDIANTS -->
+      <!-- DOSSIERS CIBLES -->
       <section class="content-section">
         <div class="section-header-block">
-          <h2 class="section-title">Candidatures Dédiées & Jobs Étudiants</h2>
-          <span class="section-desc">Dossiers ciblés prêts à l'envoi</span>
+          <h2 class="section-title">Dossier ciblé</h2>
+          <span class="section-desc">Candidature tech prête à l'envoi</span>
         </div>
 
         <div class="private-docs-list">
+          <div class="private-doc-item">
+            <div class="doc-info-col">
+              <span class="private-doc-title">Capgemini France (Lyon 7e)</span>
+              <span class="private-doc-sub">Offre Dév. Java / Back-End & PLM</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a href="CV_Rodrigue_HESSOU.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">CV</a>
+              <a href="Lettre_de_Motivation_Rodrigue_HESSOU.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">Lettre</a>
+              <a href="editeur_lettre_motivation.html?preset=capgemini_stage" class="btn btn-primary btn-sm">Éditer</a>
+            </div>
+          </div>
+        </div>
+
+        <details style="margin-top: 18px;">
+          <summary style="cursor: pointer; font-weight: 650; color: var(--text-secondary);">Jobs étudiants, hôtellerie, retail et restauration</summary>
+          <div class="private-docs-list" style="margin-top: 12px;">
+
+          <!-- FESTIEXPO -->
+          <div class="private-doc-item">
+            <div class="doc-info-col">
+              <span class="private-doc-title">FestiExpo (Événementiel, Accueil, Vente & Technique)</span>
+              <span class="private-doc-sub">Foire TOGO 2000 · Billetterie, Animation & Stand</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a href="CV_Rodrigue_HESSOU_FestiExpo.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">CV</a>
+            </div>
+          </div>
+
+          <!-- JOB ETUDIANT POLYVALENT -->
+          <div class="private-doc-item">
+            <div class="doc-info-col">
+              <span class="private-doc-title">Job Étudiant Polyvalent (Vente, Restauration & Aide)</span>
+              <span class="private-doc-sub">1 semaine sur 2 (35h) + Week-ends · Lyon & Villeurbanne</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a href="CV_Rodrigue_HESSOU_Job_Etudiant.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">CV</a>
+            </div>
+          </div>
+
+          <!-- HOTELLERIE -->
+          <div class="private-doc-item">
+            <div class="doc-info-col">
+              <span class="private-doc-title">Hôtellerie (Voiturier / Bagagiste & Accueil)</span>
+              <span class="private-doc-sub">Extra / Temps partiel · Permis B · Anglais conversationnel</span>
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <a href="CV_Rodrigue_HESSOU_Hotellerie.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">CV</a>
+            </div>
+          </div>
 
                     <!-- VILLE DE MEYZIEU (ECOLES ET RESTAURATION) -->
           <div class="private-doc-item">
@@ -3561,20 +3671,8 @@
             </div>
           </div>
 
-          <!-- CAPGEMINI LYON -->
-          <div class="private-doc-item">
-            <div class="doc-info-col">
-              <span class="private-doc-title">Capgemini France (Lyon 7e)</span>
-              <span class="private-doc-sub">Offre Dév. Java / Back-End & PLM</span>
-            </div>
-            <div style="display: flex; gap: 6px;">
-              <a href="CV_Rodrigue_HESSOU.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">CV</a>
-              <a href="Lettre_de_Motivation_Rodrigue_HESSOU.pdf" target="_blank" class="btn btn-secondary btn-sm" rel="noopener noreferrer">Lettre</a>
-              <a href="editeur_lettre_motivation.html?preset=capgemini_stage" class="btn btn-primary btn-sm">Éditer</a>
-            </div>
           </div>
-
-        </div>
+        </details>
       </section>
     </div>
 
@@ -3629,7 +3727,7 @@
 
       <div class="footer-bottom-row">
         <div>&copy; 2026 Rodrigue HESSOU. Tous droits réservés.</div>
-        <div>Conçu et développé par Rodrigue HESSOU &bull; Déployé sur Vercel</div>
+        <div>Conçu et développé par Rodrigue HESSOU &bull; Cloudflare Pages</div>
       </div>
     </footer>
 
